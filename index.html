@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chetan Chhipa</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#111827;color:#fff;font-family:"Segoe UI",sans-serif}
+header{background:#1e293b;text-align:center;padding:24px;border-bottom:3px solid #38bdf8}h1{margin:0;color:#7dd3fc}header p{margin:10px 0 0;color:#cbd5e1;font-size:18px}
+.wrap{display:flex;min-height:75vh}aside{width:322px;flex:none;background:#1e293b;padding:30px 24px;border-right:1px solid #334155}aside h2{margin:0 0 24px}
+aside button{width:100%;text-align:center;padding:14px 24px;font-size:18px;color:#fff;background:#0284c7;border:0;border-left:5px solid #7dd3fc;border-radius:10px;cursor:pointer}
+main{flex:1;min-width:0;padding:30px 28px}main h3{margin:0 0 40px;font-size:20px;line-height:1.7}
+.box{border:1px solid #334155;border-radius:14px;background:#0f172a;overflow:hidden;margin-bottom:26px}
+.bar{display:flex;align-items:center;gap:9px;background:#1e293b;padding:12px 18px;color:#94a3b8}.bar i{width:14px;height:14px;border-radius:50%;background:#0284c7}.bar i+i{background:#38bdf8}.bar i+i+i{background:#7dd3fc}.bar span{margin-left:10px}
+.bar button{margin-left:auto;background:#334155;color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer}
+ol{height:585px;overflow:auto;margin:0;padding:22px 16px 22px 72px;white-space:pre-wrap;line-height:1.8}li::marker{color:#94a3b8}
+pre{margin:0;padding:22px;overflow:auto;line-height:1.8}footer{background:#1e293b;text-align:center;color:#94a3b8;padding:20px}
+@media(max-width:700px){.wrap{display:block}aside{width:100%}}</style></head><body>
+<header><h1>Number System Converter Project</h1><p>By - Chetan Chhipa - BCA 1 Semester - Dezyne École College</p></header>
+<div class="wrap"><aside><h2>Program List</h2><button onclick="document.getElementById('p').hidden=false">Converter</button></aside>
+<main><div id="p" hidden><h3>Project 1: WAP to make a Number System Converter using functions. Show a menu and convert numbers between Decimal, Binary, Octal and HexaDecimal as per user's choice.</h3>
+<div class="box"><div class="bar"><i></i><i></i><i></i><span>project.c</span><button onclick="navigator.clipboard.writeText([...document.querySelectorAll('li')].map(l=>l.textContent).join('\n')).then(()=>this.textContent='Copied')">Copy</button></div><ol><li>#include&lt;stdio.h&gt;</li><li>#include&lt;stdlib.h&gt;</li><li>#include&lt;string.h&gt;</li><li>#include&lt;conio.h&gt;</li><li> </li><li>void convert(int from, int to)</li><li>{</li><li>    char inp[33], out[33];</li><li>    long num;</li><li>    int i = 0, r;</li><li>    printf(&quot;\nEnter a Number -- &quot;);</li><li>    scanf(&quot;%32s&quot;, inp);</li><li>    num = strtol(inp, NULL, from);</li><li>    do{</li><li>        r = num % to;</li><li>        out[i++] = (r &lt;= 9) ? r + &#x27;0&#x27; : r - 10 + &#x27;A&#x27;;</li><li>        num = num / to;</li><li>    }while(num &gt; 0);</li><li>    out[i] = &#x27;\0&#x27;;</li><li>    strrev(out);</li><li>    printf(&quot;\n\nAnswer of %s is -- %s\n&quot;, inp, out);</li><li>}</li><li> </li><li>void decimalToBinary()</li><li>{</li><li>    printf(&quot;\n\nDecimal To Binary\n&quot;);</li><li>    convert(10, 2);</li><li>}</li><li> </li><li>void decimalToOctal()</li><li>{</li><li>    printf(&quot;\n\nDecimal To Octal\n&quot;);</li><li>    convert(10, 8);</li><li>}</li><li> </li><li>void decimalToHexaDecimal()</li><li>{</li><li>    printf(&quot;\n\nDecimal To HexaDecimal\n&quot;);</li><li>    convert(10, 16);</li><li>}</li><li> </li><li>void binaryToDecimal()</li><li>{</li><li>    printf(&quot;\n\nBinary To Decimal\n&quot;);</li><li>    convert(2, 10);</li><li>}</li><li> </li><li>void binaryToOctal()</li><li>{</li><li>    printf(&quot;\n\nBinary To Octal\n&quot;);</li><li>    convert(2, 8);</li><li>}</li><li> </li><li>void binaryToHexaDecimal()</li><li>{</li><li>    printf(&quot;\n\nBinary To HexaDecimal\n&quot;);</li><li>    convert(2, 16);</li><li>}</li><li> </li><li>void octalToDecimal()</li><li>{</li><li>    printf(&quot;\n\nOctal To Decimal\n&quot;);</li><li>    convert(8, 10);</li><li>}</li><li> </li><li>void octalToBinary()</li><li>{</li><li>    printf(&quot;\n\nOctal To Binary\n&quot;);</li><li>    convert(8, 2);</li><li>}</li><li> </li><li>void octalToHexaDecimal()</li><li>{</li><li>    printf(&quot;\n\nOctal To HexaDecimal\n&quot;);</li><li>    convert(8, 16);</li><li>}</li><li> </li><li>void hexaDecimalToDecimal()</li><li>{</li><li>    printf(&quot;\n\nHexaDecimal To Decimal\n&quot;);</li><li>    convert(16, 10);</li><li>}</li><li> </li><li>void hexaDecimalToBinary()</li><li>{</li><li>    printf(&quot;\n\nHexaDecimal To Binary\n&quot;);</li><li>    convert(16, 2);</li><li>}</li><li> </li><li>void hexaDecimalToOctal()</li><li>{</li><li>    printf(&quot;\n\nHexaDecimal To Octal\n&quot;);</li><li>    convert(16, 8);</li><li>}</li><li> </li><li>int main()</li><li>{</li><li>    char c;</li><li>    system(&quot;cls&quot;);</li><li>    printf(&quot;Number System Converter\n&quot;);</li><li>    printf(&quot;1. Decimal To Binary\n&quot;);</li><li>    printf(&quot;2. Decimal To Octal\n&quot;);</li><li>    printf(&quot;3. Decimal To HexaDecimal\n&quot;);</li><li>    printf(&quot;4. Binary To Decimal\n&quot;);</li><li>    printf(&quot;5. Binary To Octal\n&quot;);</li><li>    printf(&quot;6. Binary To HexaDecimal\n&quot;);</li><li>    printf(&quot;7. Octal To Decimal\n&quot;);</li><li>    printf(&quot;8. Octal To Binary\n&quot;);</li><li>    printf(&quot;9. Octal To HexaDecimal\n&quot;);</li><li>    printf(&quot;A. HexaDecimal To Decimal\n&quot;);</li><li>    printf(&quot;B. HexaDecimal To Binary\n&quot;);</li><li>    printf(&quot;C. HexaDecimal To Octal\n&quot;);</li><li>    printf(&quot;E. Exit\n&quot;);</li><li>    printf(&quot;Enter Your Choice..&quot;);</li><li>    c = getche();</li><li> </li><li>    switch(c){</li><li>        case &#x27;1&#x27;: decimalToBinary(); break;</li><li>        case &#x27;2&#x27;: decimalToOctal(); break;</li><li>        case &#x27;3&#x27;: decimalToHexaDecimal(); break;</li><li>        case &#x27;4&#x27;: binaryToDecimal(); break;</li><li>        case &#x27;5&#x27;: binaryToOctal(); break;</li><li>        case &#x27;6&#x27;: binaryToHexaDecimal(); break;</li><li>        case &#x27;7&#x27;: octalToDecimal(); break;</li><li>        case &#x27;8&#x27;: octalToBinary(); break;</li><li>        case &#x27;9&#x27;: octalToHexaDecimal(); break;</li><li>        case &#x27;A&#x27;: case &#x27;a&#x27;: hexaDecimalToDecimal(); break;</li><li>        case &#x27;B&#x27;: case &#x27;b&#x27;: hexaDecimalToBinary(); break;</li><li>        case &#x27;C&#x27;: case &#x27;c&#x27;: hexaDecimalToOctal(); break;</li><li>        case &#x27;E&#x27;: case &#x27;e&#x27;: printf(&quot;\n\nThanks for Using My App..\n&quot;); break;</li><li>        default: printf(&quot;\n\nWrong Choice\n&quot;);</li><li>    }</li><li>    getch();</li><li>    return 0;</li><li>}</li></ol></div>
+<div class="box"><div class="bar"><i></i><i></i><i></i><span>Output</span></div><pre>Number System Converter
+1. Decimal To Binary
+2. Decimal To Octal
+3. Decimal To HexaDecimal
+4. Binary To Decimal
+5. Binary To Octal
+6. Binary To HexaDecimal
+7. Octal To Decimal
+8. Octal To Binary
+9. Octal To HexaDecimal
+A. HexaDecimal To Decimal
+B. HexaDecimal To Binary
+C. HexaDecimal To Octal
+E. Exit
+Enter Your Choice..1
+
+Decimal To Binary
+
+Enter a Number -- 25
+
+Answer of 25 is -- 11001</pre></div></div></main></div>
+<footer>© 2026 Chetan Chhipa. All rights reserved.</footer></body></html>
